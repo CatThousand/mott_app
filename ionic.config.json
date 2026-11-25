@@ -1,0 +1,7 @@
+{
+  "name": "mott",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
