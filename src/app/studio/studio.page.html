@@ -1,0 +1,132 @@
+<ion-content class="mott-screen">
+  <div class="studio">
+    <button type="button" class="mott-back" (click)="back()">
+      <ion-icon name="arrow-back" aria-hidden="true"></ion-icon>
+      Retour
+    </button>
+
+    <p class="mott-eyebrow">Studio</p>
+
+    @if (error()) {
+    <p class="studio-error" role="alert">{{ error() }}</p>
+    } @if (folder() === 'opening') {
+    <p class="studio-note">Ouverture du dossier audio…</p>
+    } @else if (folder() === 'absent') {
+    <p class="studio-note">
+      Choisis le dossier src/assets/audio. Chaque mot y sera écrit, et la fiche pourra le jouer.
+    </p>
+    <button type="button" class="mint-go" (click)="chooseFolder()">Choisir le dossier</button>
+    } @else if (folder() === 'locked') {
+    <p class="studio-note">Le dossier est mémorisé. Chrome redemande le droit d’écriture.</p>
+    <button type="button" class="mint-go" (click)="resumeFolder()">Reprendre le dossier</button>
+    } @else {
+    <p class="studio-count">{{ progress() }}</p>
+
+    <div class="mott-scroll" role="group" aria-label="Catégorie à noter">
+      <button
+        type="button"
+        class="mott-chip"
+        [attr.aria-pressed]="category() === 'all'"
+        (click)="chooseCategory('all')"
+      >
+        Tout @if (openCount('all'); as left) {
+        <span class="studio-left">{{ left }}</span>
+        }
+      </button>
+      @for (item of categories; track item.id) {
+      <button
+        type="button"
+        class="mott-chip"
+        [attr.aria-pressed]="category() === item.id"
+        (click)="chooseCategory(item.id)"
+      >
+        {{ item.label }} @if (openCount(item.id); as left) {
+        <span class="studio-left">{{ left }}</span>
+        }
+      </button>
+      }
+    </div>
+
+    <label class="mott-search">
+      <ion-icon name="search-outline" aria-hidden="true"></ion-icon>
+      <span class="mott-sr">Aller à un mot</span>
+      <input
+        [value]="query()"
+        (input)="onQuery($event)"
+        type="search"
+        placeholder="Tchétchène, français, russe"
+        autocomplete="off"
+      />
+    </label>
+
+    @if (matches().length) {
+    <ul class="studio-hits">
+      @for (match of matches(); track match.id) {
+      <li>
+        <button type="button" class="studio-hit" (click)="jump(match.id)">
+          {{ match.ce }}
+          <span>{{ matchLabel(match) }}</span>
+        </button>
+      </li>
+      }
+    </ul>
+    } @else if (query()) {
+    <p class="studio-note">Aucun mot.</p>
+    } @if (word(); as current) { @if (category() === 'all') {
+    <p class="studio-theme">{{ theme() }}</p>
+    }
+    <h1 class="read-word studio-word" [class.read-word-long]="long()">{{ current.ce }}</h1>
+    <p class="read-latin">{{ current.latin }}</p>
+    @if (current.fr) {
+    <p class="read-sense"><span>FR</span>{{ current.fr }}</p>
+    }
+    <p class="read-sense read-sense-ru"><span>RU</span>{{ current.ru }}</p>
+
+    <p class="studio-status" aria-live="polite">{{ status() }}</p>
+    @if (phase() === 'recording') {
+    <p class="studio-timer" aria-hidden="true">{{ elapsedLabel() }} s</p>
+    }
+
+    <div class="studio-actions">
+      @if (phase() === 'review' || phase() === 'saving') {
+      <div class="studio-row">
+        <button type="button" class="studio-secondary" (click)="replay()" [disabled]="phase() === 'saving'">
+          Réécouter
+        </button>
+        <button type="button" class="studio-secondary" (click)="redo()" [disabled]="phase() === 'saving'">
+          Refaire
+        </button>
+      </div>
+      <button type="button" class="mint-go" (click)="keep()" [disabled]="phase() === 'saving'">
+        Garder et suivant
+      </button>
+      <button type="button" class="studio-secondary" (click)="skip()" [disabled]="phase() === 'saving' || !canSkip()">
+        Passer
+      </button>
+      } @else {
+      <div class="studio-row">
+        <button type="button" class="mint-go" (click)="toggleRecord()">
+          {{ phase() === 'recording' ? 'Arrêter' : 'Enregistrer' }}
+        </button>
+        <button
+          type="button"
+          class="studio-secondary"
+          (click)="skip()"
+          [disabled]="phase() === 'recording' || !canSkip()"
+        >
+          Passer
+        </button>
+      </div>
+      }
+    </div>
+
+    <p class="studio-keys">Espace enregistre · Entrée garde · R recommence · S passe · ← → change de mot</p>
+    } @else {
+    <p class="studio-note">Aucun mot dans cette catégorie.</p>
+    }
+    <button type="button" class="studio-change" (click)="chooseFolder()">
+      Changer de dossier<span class="mott-sr">, actuellement {{ directoryName() }}</span>
+    </button>
+    }
+  </div>
+</ion-content>
