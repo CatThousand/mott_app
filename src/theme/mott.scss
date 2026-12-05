@@ -203,9 +203,9 @@ ion-tab-button ion-label {
 }
 
 .read-illustration {
-  width: 64px;
-  height: 64px;
-  margin-top: 8px;
+  width: 156px;
+  height: 156px;
+  margin-top: 4px;
   object-fit: contain;
   pointer-events: none;
 }
@@ -783,6 +783,18 @@ ion-tab-button ion-label {
 
 .mott-foot {
   margin: 22px 0 0;
+}
+
+.mott-credit {
+  margin: 28px 0 8px;
+  color: var(--mott-muted);
+  font-size: 12px;
+  font-weight: 650;
+  text-align: center;
+}
+
+.mott-credit a {
+  color: inherit;
 }
 
 .mott-levels {
