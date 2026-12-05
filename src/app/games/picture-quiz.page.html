@@ -1,0 +1,50 @@
+<ion-content class="mott-screen">
+  <div class="mott-page quiz">
+    <header class="quiz-head">
+      <button type="button" class="mott-back" (click)="leave()">
+        <ion-icon name="arrow-back" aria-hidden="true"></ion-icon>
+        Jeux
+      </button>
+      @if (!finished() && questions().length > 0) {
+      <p class="quiz-count">{{ index() + 1 }} / {{ questions().length }}</p>
+      }
+    </header>
+
+    @if (finished()) {
+    <section class="quiz-end">
+      <p class="mott-eyebrow">Images</p>
+      <h1 class="quiz-score">{{ score() }}<span> / {{ questions().length }}</span></h1>
+      <p class="quiz-verdict">{{ verdict() }}</p>
+      <button type="button" class="mint-go" (click)="start()">Rejouer</button>
+    </section>
+    } @else if (question(); as q) {
+    <div class="quiz-stage">
+      <img [src]="q.illustration" alt="" />
+      <h1 class="quiz-prompt">Quel est ce mot ?</h1>
+      <p class="quiz-gloss" aria-live="polite">{{ picked() ? q.gloss : '' }}</p>
+    </div>
+
+    <div class="quiz-choices" role="group" aria-label="Quatre mots">
+      @for (choice of q.choices; track choice.id) {
+      <button
+        type="button"
+        class="quiz-choice"
+        [class.is-right]="picked() && choice.id === q.answerId"
+        [class.is-wrong]="picked() === choice.id && choice.id !== q.answerId"
+        [disabled]="picked() !== null"
+        (click)="pick(choice.id)"
+      >
+        <span class="quiz-ce">{{ choice.ce }}</span>
+        <span class="quiz-latin">{{ choice.latin }}</span>
+      </button>
+      }
+    </div>
+
+    <button type="button" class="mint-go quiz-next" [disabled]="!picked()" (click)="next()">
+      {{ index() + 1 === questions().length ? 'Résultat' : 'Suivant' }}
+    </button>
+    } @else {
+    <p class="mott-empty">Pas assez d’images à ce niveau pour une partie.</p>
+    }
+  </div>
+</ion-content>

@@ -1,0 +1,70 @@
+<ion-content class="mott-screen">
+  <div class="mott-page">
+    <header class="mott-page-head">
+      <p class="mott-eyebrow">Votre niveau · {{ profileName() }}</p>
+      <h1>Les mots</h1>
+    </header>
+
+    <div class="mott-scroll" role="group" aria-label="Niveau des mots">
+      @for (option of levels; track option.id) {
+      <button
+        type="button"
+        class="mott-chip"
+        [attr.aria-pressed]="level() === option.id"
+        (click)="chooseLevel(option.id)"
+      >
+        {{ option.label }}
+      </button>
+      }
+    </div>
+
+    <div class="mott-scroll" role="group" aria-label="Catégories">
+      <button
+        type="button"
+        class="mott-chip"
+        [attr.aria-pressed]="category() === 'all'"
+        (click)="chooseCategory('all')"
+      >
+        Tout
+      </button>
+      @for (item of categories(); track item.id) {
+      <button
+        type="button"
+        class="mott-chip"
+        [attr.aria-pressed]="category() === item.id"
+        (click)="chooseCategory(item.id)"
+      >
+        {{ item.label }}
+      </button>
+      }
+    </div>
+
+    <label class="mott-search">
+      <ion-icon name="search-outline" aria-hidden="true"></ion-icon>
+      <span class="mott-sr">Rechercher un mot</span>
+      <input
+        [value]="query()"
+        (input)="onQuery($event)"
+        type="search"
+        placeholder="Tchétchène, français, anglais"
+        autocomplete="off"
+      />
+      @if (query()) {
+      <button type="button" class="mott-clear" (click)="clear()">Effacer</button>
+      }
+    </label>
+
+    <app-word-list
+      [words]="filtered()"
+      [todayId]="todayId()"
+      [showCategory]="category() === 'all' || !!query()"
+      empty="Aucun mot à ce niveau dans cette catégorie."
+    />
+
+    @if (query()) {
+    <p class="mott-foot">{{ count() }}, dans tout le vocabulaire.</p>
+    } @else {
+    <p class="mott-foot">{{ count() }}, jusqu’au niveau {{ levelName() }}.</p>
+    }
+  </div>
+</ion-content>

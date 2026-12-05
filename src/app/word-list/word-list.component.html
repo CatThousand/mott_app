@@ -1,0 +1,33 @@
+@if (words().length === 0) {
+  <p class="mott-empty">{{ empty() }}</p>
+} @else {
+  <ul class="mott-list">
+    @for (word of words(); track word.id) {
+      <li>
+        <a class="word-row" [routerLink]="['/word', word.id]">
+          <span class="word-main">
+            @if (illustrated()) {
+              <span class="word-illus-slot">
+                @if (illustration(word); as src) {
+                  <img class="word-illus" [src]="src" alt="" />
+                }
+              </span>
+            }
+            <span class="word-copy">
+              <span class="word-ce">{{ word.ce }}</span>
+              <span class="word-latin">{{ word.latin }}</span>
+              @if (showCategory()) {
+                <span class="word-latin">{{ category(word) }}</span>
+              }
+              @if (word.id === todayId()) {
+                <span class="word-today">aujourd’hui</span>
+              }
+            </span>
+          </span>
+          <span class="word-tr">{{ gloss(word) }}</span>
+          <ion-icon name="chevron-forward" aria-hidden="true"></ion-icon>
+        </a>
+      </li>
+    }
+  </ul>
+}

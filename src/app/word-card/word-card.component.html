@@ -1,0 +1,105 @@
+<article class="mott-card read" [class.has-illustration]="illustration()">
+  <div class="read-body">
+    @if (illustration(); as src) {
+      <img class="read-illustration" [src]="src" alt="" />
+    }
+    <h1 class="read-word" [class.read-word-long]="long()">{{ word().ce }}</h1>
+    @if (ipa(); as phonetic) {
+      @if (hasAudio()) {
+        <button type="button" class="read-audio" (click)="playWord()" [attr.aria-label]="'Écouter ' + phonetic">
+          <span class="read-ipa">/{{ phonetic }}/</span>
+          <ion-icon name="volume-high-outline" aria-hidden="true"></ion-icon>
+        </button>
+      } @else {
+        <p class="read-audio">
+          <span class="read-ipa">/{{ phonetic }}/</span>
+        </p>
+      }
+    }
+    @if (gloss()) {
+      <p class="read-gloss">
+        @if (mark()) {
+          <span class="read-pos">{{ mark() }} </span>
+        }
+        {{ gloss() }}
+      </p>
+    }
+  </div>
+
+  <div class="read-actions">
+    <button
+      type="button"
+      class="read-action"
+      (click)="toggleInfo()"
+      [attr.aria-expanded]="infoOpen()"
+      aria-label="Exemples, synonymes et origine"
+    >
+      <ion-icon name="information-circle-outline" aria-hidden="true"></ion-icon>
+    </button>
+    <button type="button" class="read-action" (click)="shareWord()" aria-label="Partager ce mot">
+      <ion-icon [name]="copied() ? 'checkmark' : 'share-outline'" aria-hidden="true"></ion-icon>
+    </button>
+    <button
+      type="button"
+      class="read-action"
+      (click)="toggleLiked()"
+      [attr.aria-pressed]="liked()"
+      [attr.aria-label]="liked() ? 'Ne plus aimer ce mot' : 'Aimer ce mot'"
+    >
+      <ion-icon [name]="liked() ? 'heart' : 'heart-outline'" aria-hidden="true"></ion-icon>
+    </button>
+    <button
+      type="button"
+      class="read-action"
+      (click)="toggleSaved()"
+      [attr.aria-pressed]="saved()"
+      [attr.aria-label]="saved() ? 'Retirer des mots gardés' : 'Garder ce mot'"
+    >
+      <ion-icon [name]="saved() ? 'bookmark' : 'bookmark-outline'" aria-hidden="true"></ion-icon>
+    </button>
+  </div>
+</article>
+
+<ng-template #infoSheet>
+  <div class="word-sheet-root">
+    <button type="button" class="word-sheet-backdrop" (click)="closeInfo()" aria-label="Fermer"></button>
+    <section
+      class="word-sheet"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="word-info-title"
+      (pointerdown)="$event.stopPropagation()"
+    >
+      <div class="word-sheet-handle" aria-hidden="true"></div>
+      <header class="word-sheet-head">
+        <div>
+          <h2 id="word-info-title">{{ word().ce }}</h2>
+          @if (gloss()) {
+            <p class="word-sheet-gloss">
+              @if (mark()) {
+                <span>{{ mark() }} </span>
+              }
+              {{ gloss() }}
+            </p>
+          }
+        </div>
+        <button type="button" class="word-sheet-close" (click)="closeInfo()" aria-label="Fermer">
+          <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
+        </button>
+      </header>
+
+      <section class="word-sheet-block">
+        <h3>Exemples</h3>
+        <p>Les exemples de phrases arriveront ici.</p>
+      </section>
+      <section class="word-sheet-block">
+        <h3>Synonymes</h3>
+        <p>Les synonymes arriveront ici.</p>
+      </section>
+      <section class="word-sheet-block">
+        <h3>Origine</h3>
+        <p>L’origine du mot arrivera ici.</p>
+      </section>
+    </section>
+  </div>
+</ng-template>

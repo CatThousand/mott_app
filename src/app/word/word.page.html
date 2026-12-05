@@ -1,0 +1,14 @@
+<ion-content [scrollY]="false" [fullscreen]="true" class="mott-screen mott-locked">
+  <div class="detail">
+    <button type="button" class="mott-back" (click)="back()">
+      <ion-icon name="arrow-back" aria-hidden="true"></ion-icon>
+      Retour
+    </button>
+
+    @if (word(); as current) {
+    <app-word-card [word]="current" [saved]="saved()" />
+    } @else {
+    <p class="mott-empty">Ce mot n’est pas dans le lexique.</p>
+    }
+  </div>
+</ion-content>

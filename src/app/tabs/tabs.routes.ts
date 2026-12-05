@@ -8,27 +8,54 @@ export const routes: Routes = [
     component: TabsPage,
     children: [
       {
-        path: 'tab1',
-        loadComponent: () => import('../tab1/tab1.page').then((m) => m.Tab1Page),
+        path: 'words',
+        loadComponent: () => import('../words/words.page').then((m) => m.WordsPage),
       },
       {
-        path: 'tab2',
-        loadComponent: () => import('../tab2/tab2.page').then((m) => m.Tab2Page),
+        path: 'categories',
+        loadComponent: () => import('../categories/categories.page').then((m) => m.CategoriesPage),
       },
       {
-        path: 'tab3',
-        loadComponent: () => import('../tab3/tab3.page').then((m) => m.Tab3Page),
+        path: 'pratiques',
+        loadComponent: () => import('../today/today.page').then((m) => m.TodayPage),
+      },
+      {
+        path: 'jeux',
+        children: [
+          {
+            path: '',
+            pathMatch: 'full',
+            loadComponent: () => import('../games/games.page').then((m) => m.GamesPage),
+          },
+          {
+            path: 'picture',
+            loadComponent: () => import('../games/picture-quiz.page').then((m) => m.PictureQuizPage),
+          },
+        ],
+      },
+      {
+        path: 'profils',
+        loadComponent: () => import('../profile/profile.page').then((m) => m.ProfilePage),
+      },
+      {
+        path: 'saved',
+        loadComponent: () => import('../saved/saved.page').then((m) => m.SavedPage),
+      },
+      {
+        path: 'today',
+        redirectTo: '/tabs/pratiques',
+        pathMatch: 'full',
       },
       {
         path: '',
-        redirectTo: '/tabs/tab1',
+        redirectTo: '/tabs/pratiques',
         pathMatch: 'full',
       },
     ],
   },
   {
     path: '',
-    redirectTo: '/tabs/tab1',
+    redirectTo: '/tabs/pratiques',
     pathMatch: 'full',
   },
 ];

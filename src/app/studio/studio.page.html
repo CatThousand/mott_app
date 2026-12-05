@@ -79,8 +79,11 @@
     <p class="read-latin">{{ current.latin }}</p>
     @if (current.fr) {
     <p class="read-sense"><span>FR</span>{{ current.fr }}</p>
-    }
+    } @if (current.en) {
+    <p class="read-sense"><span>EN</span>{{ current.en }}</p>
+    } @if (current.ru) {
     <p class="read-sense read-sense-ru"><span>RU</span>{{ current.ru }}</p>
+    }
 
     <p class="studio-status" aria-live="polite">{{ status() }}</p>
     @if (phase() === 'recording') {

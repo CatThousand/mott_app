@@ -1,0 +1,59 @@
+<ion-content [scrollY]="false" [fullscreen]="true" class="mott-screen mott-locked">
+  <div class="today">
+    <header class="mott-topbar">
+      @if (theme()) {
+      <button type="button" class="mott-back" (click)="leaveTheme()">
+        <ion-icon name="arrow-back" aria-hidden="true"></ion-icon>
+        Catégories
+      </button>
+      <p class="mott-brand">{{ themeName() }}</p>
+      } @else {
+      <p class="mott-brand">mott</p>
+      }
+    </header>
+
+    @if (theme() && themeDeck().length === 0) {
+    <p class="mott-empty">Aucun mot à ce niveau dans ce thème.</p>
+    } @else {
+    <div
+      #stack
+      class="mott-stack"
+      [style.--mott-settle]="motion()"
+      [class.is-dragging]="dragging()"
+      [class.is-settling]="settle() !== 'idle'"
+      [class.is-instant]="instant() || !ready()"
+      (pointerdown)="down($event)"
+      (pointermove)="move($event)"
+      (pointerup)="up()"
+      (pointercancel)="up()"
+      (transitionend)="settled($event)"
+    >
+      @for (card of cards(); track card.offset) {
+      <div
+        class="mott-layer"
+        [class.mott-layer-current]="card.role === 'current'"
+        [attr.data-role]="card.role"
+        [attr.inert]="card.role === 'current' ? null : ''"
+        [attr.aria-hidden]="card.role === 'current' ? null : true"
+        [style.transform]="card.transform"
+        [style.z-index]="card.z"
+      >
+        <app-word-card [word]="card.word" [saved]="card.saved" [active]="card.role === 'current'" />
+      </div>
+      }
+    </div>
+    } @if (!theme() && offset() === 0) {
+    <p class="swipe-hint">
+      <span class="swipe-chevron" aria-hidden="true"></span>
+      Balayez vers le haut
+    </p>
+    } @else if (!theme()) {
+    <button type="button" class="swipe-hint swipe-hint-btn" (click)="backToToday()">Revenir à aujourd’hui</button>
+    } @else if (themeDeck().length > 1 && offset() === 0) {
+    <p class="swipe-hint">
+      <span class="swipe-chevron" aria-hidden="true"></span>
+      Balayez vers le haut
+    </p>
+    }
+  </div>
+</ion-content>

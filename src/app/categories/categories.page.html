@@ -1,0 +1,30 @@
+<ion-content class="mott-screen">
+  <div class="mott-page">
+    <header class="mott-page-head">
+      <p class="mott-eyebrow">Par thème</p>
+      <h1>Catégories</h1>
+    </header>
+
+    <div class="theme-grid">
+      @for (item of categories(); track item.id) {
+      <a class="theme-card" [routerLink]="['/tabs/pratiques']" [queryParams]="{ category: item.id }">
+        @if (tiles(item); as pictures) {
+        <span class="theme-tiles" aria-hidden="true">
+          @for (src of pictures; track src) {
+          <img [src]="src" alt="" />
+          }
+        </span>
+        } @else if (picture(item.cover); as src) {
+        <img class="theme-art" [src]="src" alt="" />
+        } @else {
+        <span class="theme-fallback" aria-hidden="true">{{ item.label.slice(0, 1) }}</span>
+        }
+        <span class="theme-copy">
+          <span class="theme-name">{{ item.label }}</span>
+          <span class="theme-count">{{ countLabel(item.id) }}</span>
+        </span>
+      </a>
+      }
+    </div>
+  </div>
+</ion-content>

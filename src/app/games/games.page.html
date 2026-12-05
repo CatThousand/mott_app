@@ -1,0 +1,29 @@
+<ion-content class="mott-screen">
+  <div class="mott-page">
+    <header class="mott-page-head">
+      <p class="mott-eyebrow">Mini-jeux</p>
+      <h1>Jeux</h1>
+    </header>
+
+    <div class="game-list">
+      @for (game of games; track game.id) {
+      <a class="game-card" [routerLink]="['/tabs/jeux', game.path]">
+        <span class="game-art" aria-hidden="true">
+          @for (src of pictures(game); track src) {
+          <img [src]="src" alt="" />
+          } @empty {
+          <span class="theme-fallback">{{ game.title.slice(0, 1) }}</span>
+          }
+        </span>
+        <span class="game-copy">
+          <span class="game-title">{{ game.title }}</span>
+          <span class="game-text">{{ game.text }}</span>
+        </span>
+        <ion-icon name="chevron-forward" aria-hidden="true"></ion-icon>
+      </a>
+      }
+    </div>
+
+    <p class="mott-foot">D’autres jeux arriveront ici.</p>
+  </div>
+</ion-content>

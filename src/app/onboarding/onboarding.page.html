@@ -1,0 +1,30 @@
+<ion-content [scrollY]="false" [fullscreen]="true" class="mott-screen mott-dark mott-locked">
+  <section class="ask">
+    <div class="ask-body">
+      <p class="ask-brand">mott</p>
+      <h1>Quel est votre niveau&nbsp;?</h1>
+      <p class="ask-lead">Mott s’en souvient sur cet appareil, pour adapter les mots du jour.</p>
+
+      <div class="ask-choices" role="radiogroup" aria-label="Niveau">
+        @for (option of options; track option.id) {
+        <button
+          type="button"
+          class="ask-choice"
+          role="radio"
+          [attr.aria-checked]="selected() === option.id"
+          [class.is-selected]="selected() === option.id"
+          (click)="choose(option.id)"
+        >
+          <span class="ask-copy">
+            <span class="ask-title">{{ option.label }}</span>
+            <span class="ask-text">{{ option.text }}</span>
+          </span>
+          <span class="ask-radio" aria-hidden="true"></span>
+        </button>
+        }
+      </div>
+    </div>
+
+    <button type="button" class="mint-go" [disabled]="!selected()" (click)="continue()">Continuer</button>
+  </section>
+</ion-content>

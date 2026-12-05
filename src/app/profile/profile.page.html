@@ -1,0 +1,44 @@
+<ion-content class="mott-screen">
+  <div class="mott-page">
+    <header class="mott-page-head">
+      <p class="mott-eyebrow">Sur cet appareil</p>
+      <h1>Profils</h1>
+    </header>
+
+    <div class="mott-levels" role="radiogroup" aria-label="Niveau">
+      @for (option of levels; track option.id) {
+      <button
+        type="button"
+        class="mott-level"
+        role="radio"
+        [attr.aria-checked]="level() === option.id"
+        [class.is-selected]="level() === option.id"
+        (click)="choose(option.id)"
+      >
+        <span class="mott-level-copy">
+          <span class="mott-level-title">{{ option.label }}</span>
+          <span class="mott-level-text">{{ option.text }}</span>
+        </span>
+      </button>
+      }
+    </div>
+
+    <h2 class="mott-section">Gardés</h2>
+
+    @if (words().length === 0) {
+    <div class="mott-saved-empty">
+      <p class="mott-saved-mark">дош</p>
+      <p>Gardez un mot avec le signet. Il reste ici, sur cet appareil.</p>
+    </div>
+    } @else {
+    <app-word-list [words]="words()" [todayId]="todayId()" [showCategory]="true" empty="" />
+    }
+
+    <p class="mott-credit">
+      Illustrations
+      <a href="https://learnrussianfree.com/picture-dictionary/" target="_blank" rel="noopener noreferrer"
+        >LearnRussianFree.com</a
+      >
+    </p>
+  </div>
+</ion-content>

@@ -98,7 +98,7 @@ export class StudioPage implements OnDestroy {
     }
     const hits: MottWord[] = [];
     for (const item of this.lexicon.words) {
-      const haystack = [item.ce, item.latin, item.fr, item.ru].join('\n').toLocaleLowerCase('fr');
+      const haystack = [item.ce, item.latin, item.fr, item.ru ?? '', item.en ?? ''].join('\n').toLocaleLowerCase('fr');
       if (!haystack.includes(needle)) {
         continue;
       }
@@ -256,7 +256,7 @@ export class StudioPage implements OnDestroy {
   }
 
   matchLabel(word: MottWord): string {
-    return `${categoryLabel(word.category)} · ${word.fr || word.ru}`;
+    return `${categoryLabel(word.category)} · ${word.fr || word.ru || word.en || ''}`;
   }
 
   jump(id: string): void {
